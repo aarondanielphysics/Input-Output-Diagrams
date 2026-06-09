@@ -1,0 +1,19 @@
+\gettikzxy{(quart)}{\quartx}{\quarty};
+  \gettikzxy{(leg)}{\legx}{\legy};
+  \pgfmathsetmacro{\deltax}{\legx-\quartx};
+  \pgfmathsetmacro{\deltay}{\legy-\quarty};
+  \setlength{\xd}{\deltax pt};
+  \setlength{\yd}{\deltay pt};
+  \ifthenelse{\lengthtest{\lengthtest{\yd = 0pt}}}
+  {
+  \ifthenelse{\lengthtest{\xd < 0pt}}
+  {\draw[thick] ($(leg) +(0,-0.125)$) rectangle ($(quart) + (0,0.125)$);
+  \draw[fill] ($(leg) +(0,-0.125)$) rectangle ($(quart) + (0,0.125)$);
+  }
+  {
+  \draw[thick] ($(leg) +(0,0.125)$) rectangle ($(quart) + (0,-0.125)$);
+  \draw[fill] ($(leg) +(0,0.125)$) rectangle ($(quart) + (0,-0.125)$);
+  }
+  }
+  {
+

@@ -1,0 +1,107 @@
+\ProvidesPackage{preamble}
+
+\usepackage{ifthen}
+%% Packages for math symbols
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{physics}
+\usepackage{cancel}
+\usepackage{mathbbol}
+\usepackage{empheq}
+\usepackage{xfrac}
+\usepackage{latexsym}
+
+%% Packages for layout 
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{geometry}
+ \geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=10mm,
+ right=10mm,
+ top=10mm,
+ bottom=15mm
+ }
+\usepackage{tikz}
+\usepackage[normalem]{ulem}
+\usetikzlibrary{decorations.markings,decorations.pathmorphing, arrows.meta,calc}
+
+\usepackage[theme=default-plain]{jlcode}
+\newcommand{\newtext}[1]{{\color{purple}{#1}}}
+\usepackage{todonotes}
+
+
+%% Packages for graphs
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18, width = 12cm, height = 8cm}
+\usepackage{pstool}
+\usepackage{here}
+\usepackage{svg}
+\usepackage{overpic}
+
+
+%% Utilities 
+\usepackage{hyperref}
+
+%% color boxes 
+\newcommand{\cfbox}[2]{%
+    \colorlet{currentcolor}{.}%
+    {\color{#1}%
+    \fbox{\color{currentcolor}#2}}%
+}
+\newenvironment{question}
+    {\begin{tcolorbox}[colframe=red!75!black,title = Question]
+    }
+    {
+    \end{tcolorbox}
+    }
+\newenvironment{theory}[1]
+    {\begin{tcolorbox}[colframe=blue!75!black,title = #1]
+    }
+    {
+    \end{tcolorbox}
+    }
+    
+%% Custom operators 
+\DeclareMathOperator{\binput}{\hat{\textit{b}}_{\text{in}}(t)}
+\DeclareMathOperator{\boutput}{\hat{\textit{b}}_{\text{out}}(t)}
+\DeclareMathOperator{\dbinput}{\hat{\textit{b}}_{\text{in}}^\dagger(t)}
+\DeclareMathOperator{\dboutput}{\hat{\textit{b}}_{\text{out}}^\dagger(t)}
+
+\DeclareMathOperator{\qphi}{\phi^{\mathrm{q}}}
+\DeclareMathOperator{\clphi}{\phi^{\mathrm{cl}}}
+
+\DeclareMathOperator{\qphib}{\Bar{\phi}^{\mathrm{q}}}
+\DeclareMathOperator{\clphib}{\Bar{\phi}^{\mathrm{cl}}}
+
+\DeclareMathOperator{\sign}{sign}
+\newcommand{\ahat}{\hat{a}}
+\newcommand{\dahat}{\hat{a}^\dagger}
+\newcommand{\bbone}{\mathbb{1}}
+\DeclareMathOperator{\bin}{\hat{\textit{b}}_{\text{in}}}
+\DeclareMathOperator{\bout}{\hat{\textit{b}}_{\text{out}}}
+\DeclareMathOperator{\dbin}{\hat{\textit{b}}_{\text{in}}^\dagger}
+\DeclareMathOperator{\dbout}{\hat{\textit{b}}_{\text{out}}^\dagger}
+\newcommand{\comma}{~,}
+\newcommand{\fullstop}{~.}
+
+\DeclareMathOperator{\sbp}{\delta \Bar{\phi}^+}
+\DeclareMathOperator{\sbm}{\delta \Bar{\phi}^-}
+\DeclareMathOperator{\shiftp}{\delta \phi^+}
+\DeclareMathOperator{\shiftm}{\delta \phi^-}
+
+\DeclareMathOperator{\bp}{\Bar{\phi}^+}
+\DeclareMathOperator{\bm}{\Bar{\phi}^-}
+\DeclareMathOperator{\p}{\phi^+}
+\DeclareMathOperator{\m}{\phi^-}
+
+%% Diagrams commands 
+\usepackage{KeldyshInOutDiags}
