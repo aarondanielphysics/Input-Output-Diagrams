@@ -1,0 +1,19 @@
+\documentclass{standalone}
+\usepackage{KeldyshInOutDiags}
+
+\keldyshset{attachment distance=1.5}
+\tikzset{
+  keldysh in-out/line/.style={thick},
+}
+
+\begin{document}
+\begin{tikzpicture}[keldysh diagram=0.8]
+  \coordinate (V1) at (0,0);
+  \coordinate (V2) at (4,0);
+  \vertexcoordinates{V1}
+  \vertexcoordinates{V2}
+  \destroyinput{V1TL}{V1}
+  \Gret{V1}{V2}
+  \createoutputK{V2BR}{V2}
+\end{tikzpicture}
+\end{document}

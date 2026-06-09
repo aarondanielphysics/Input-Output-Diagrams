@@ -3,7 +3,7 @@ TEX := pdflatex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error
 
 EXAMPLES := minimal input-output scaling
-TESTS := engine-smoke legacy-api name-collisions propagators operator-orientations
+TESTS := engine-smoke legacy-api legacy-package-name name-collisions propagators operator-orientations
 
 .PHONY: all manual examples test lint clean
 
@@ -29,7 +29,7 @@ test: | $(BUILD_DIR)
 	done
 
 lint:
-	chktex -l .chktexrc KeldyshInOutDiags.sty doc/manual.tex doc/manual-content.tex
+	chktex -l .chktexrc InOutDiags.sty KeldyshInOutDiags.sty doc/manual.tex doc/manual-content.tex
 
 clean:
 	rm -rf $(BUILD_DIR)

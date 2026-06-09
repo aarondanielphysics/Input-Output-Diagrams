@@ -2,12 +2,12 @@
 
 ## Completed
 
-- [x] Added canonical examples using `KeldyshInOutDiags.sty`.
+- [x] Added canonical examples using `InOutDiags.sty`.
 - [x] Added compatibility coverage for every public command.
 - [x] Added all horizontal, vertical, and diagonal operator orientations.
 - [x] Added pdfLaTeX, LuaLaTeX, and XeLaTeX CI builds.
 - [x] Recorded and visually compared legacy rendering behavior.
-- [x] Made `KeldyshInOutDiags.sty` the only package implementation.
+- [x] Made `InOutDiags.sty` the only package implementation.
 - [x] Removed `copy.sty`, `jlcode.sty`, the research preamble, scratch notes,
       and the oversized research bibliography.
 - [x] Added package metadata and LPPL licensing notices.
@@ -25,7 +25,7 @@
 ## Maintainer Review
 
 - [ ] Review `build/main.pdf` for thesis wording and visual preferences.
-- [ ] Confirm that version `0.1.0` is the desired first public version.
+- [ ] Confirm that version `0.2.0` is the desired first public version.
 - [ ] Confirm the LPPL 1.3c-or-later license choice.
 - [ ] Decide whether examples derived from ongoing research need additional
       scientific context or attribution.
@@ -34,7 +34,7 @@
 
 - [ ] Commit the prepared source tree.
 - [ ] Push the branch and allow GitHub Actions to complete.
-- [ ] Create and push tag `v0.1.0`.
+- [ ] Create and push tag `v0.2.0`.
 - [ ] Create a GitHub release and attach the generated manual PDF.
 - [ ] Optionally prepare a CTAN-compatible archive after the GitHub release is
       stable.

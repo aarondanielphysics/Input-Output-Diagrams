@@ -1,6 +1,6 @@
 \section{Overview}
 
-\texttt{KeldyshInOutDiags} draws Feynman-like diagrams used in Keldysh
+\texttt{InOutDiags} draws Feynman-like diagrams used in Keldysh
 input-output theory. The visual convention follows the classical/quantum field
 notation commonly used in the Keldysh formalism; see, for example,
 Kamenev~\cite{Kamenev2011}.
@@ -17,11 +17,11 @@ The package provides:
 
 \subsection{Installation}
 
-Place \texttt{KeldyshInOutDiags.sty} beside the document that uses it, or
+Place \texttt{InOutDiags.sty} beside the document that uses it, or
 install it in a local TeX tree. Load the package in the preamble:
 
 \begin{verbatim}
-\usepackage{KeldyshInOutDiags}
+\usepackage{InOutDiags}
 \end{verbatim}
 
 The package loads TikZ and the TikZ libraries that it requires.
@@ -30,7 +30,7 @@ The package loads TikZ and the TikZ libraries that it requires.
 
 \begin{verbatim}
 \documentclass{standalone}
-\usepackage{KeldyshInOutDiags}
+\usepackage{InOutDiags}
 
 \begin{document}
 \begin{tikzpicture}
@@ -232,10 +232,10 @@ For example:
 
 \subsection{Scaling a complete diagram}
 
-For new documents, use the \texttt{keldysh diagram} TikZ style:
+For new documents, use the \texttt{in-out diagram} TikZ style:
 
 \begin{verbatim}
-\begin{tikzpicture}[keldysh diagram=0.6]
+\begin{tikzpicture}[in-out diagram=0.6]
   ...
 \end{tikzpicture}
 \end{verbatim}
@@ -250,7 +250,7 @@ supported:
 
 \subsection{Package keys}
 
-Use \verb|\keldyshset{key=value,...}| to configure geometry:
+Use \verb|\inoutset{key=value,...}| to configure geometry:
 
 \begin{center}
 \begin{tabular}{ll}
@@ -271,8 +271,8 @@ The line and vertex TikZ styles can also be overridden:
 
 \begin{verbatim}
 \tikzset{
-  keldysh in-out/line/.style={semithick,blue},
-  keldysh in-out/vertex/.style={fill=blue},
+  in-out diagrams/line/.style={semithick,blue},
+  in-out diagrams/vertex/.style={fill=blue},
 }
 \end{verbatim}
 
@@ -351,7 +351,7 @@ the title page and bibliography, so it can be included after loading the
 package:
 
 \begin{verbatim}
-\usepackage{KeldyshInOutDiags}
+\usepackage{InOutDiags}
 ...
 \input{path/to/doc/manual-content.tex}
 \end{verbatim}
@@ -362,7 +362,12 @@ The standalone wrapper is \texttt{doc/manual.tex}; the repository root
 \section{Compatibility and Troubleshooting}
 
 \begin{itemize}
-  \item Version 0.1.0 preserves all command names and optional argument forms
+  \item The package was renamed from \texttt{KeldyshInOutDiags} to
+    \texttt{InOutDiags} in version 0.2.0. The former package file,
+    \verb|\keldyshset| command, and \texttt{keldysh diagram} and
+    \texttt{keldysh in-out} style namespace remain as compatibility aliases.
+    New documents should use the names documented in this manual.
+  \item Version 0.2.0 preserves all command names and optional argument forms
     used by the original research package.
   \item The old optional scale argument is supported indefinitely for the
     initial public series.

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use KeldyshInOutDiags, please cite this software."
-title: "KeldyshInOutDiags"
+message: "If you use InOutDiags, please cite this software."
+title: "InOutDiags"
 type: software
 authors:
   - family-names: "Daniel"
     given-names: "Aaron"
-version: 0.1.0
+version: 0.2.0
 license: LPPL-1.3c
 repository-code: "https://github.com/aarondanielphysics/Input-Output-Diagrams-"
 url: "https://github.com/aarondanielphysics/Input-Output-Diagrams-"

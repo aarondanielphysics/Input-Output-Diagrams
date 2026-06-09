@@ -45,5 +45,5 @@ jobs:
         if: matrix.engine == 'pdflatex'
         uses: actions/upload-artifact@v4
         with:
-          name: KeldyshInOutDiags-manual
+          name: InOutDiags-manual
           path: build/main.pdf

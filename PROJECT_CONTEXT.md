@@ -2,13 +2,16 @@
 
 ## Purpose
 
-`KeldyshInOutDiags` is a LaTeX/TikZ package for diagrammatic contributions in
+`InOutDiags` is a LaTeX/TikZ package for diagrammatic contributions in
 Keldysh input-output theory. It draws vertices, retarded/advanced/Keldysh
 propagators, classical-classical loops, and input/output operators.
 
 The package originated as research code and was prepared for public release on
 June 9, 2026. Backward compatibility with the original documented commands is
 the primary constraint.
+
+The package was renamed from `KeldyshInOutDiags` to `InOutDiags` in version
+0.2.0. `KeldyshInOutDiags.sty` is retained only as a compatibility wrapper.
 
 ## Public API
 
@@ -40,17 +43,21 @@ the recommended API.
 
 New documents may use:
 
-- `\keldyshset{key=value,...}` for package geometry;
-- the `keldysh diagram=<scale>` TikZ style for complete-diagram scaling;
-- `keldysh in-out/line` and `keldysh in-out/vertex` TikZ styles for appearance.
+- `\inoutset{key=value,...}` for package geometry;
+- the `in-out diagram=<scale>` TikZ style for complete-diagram scaling;
+- `in-out diagrams/line` and `in-out diagrams/vertex` TikZ styles for appearance.
 
 Configuration keys include attachment distance, vertex radius, arc height,
 loop radius, input marker half width, and output marker radius.
+
+The former `\keldyshset`, `keldysh diagram`, and `keldysh in-out/...` names are
+compatibility aliases and should not be used in new documents.
 
 ## Repository Structure
 
 ```text
 .
+├── InOutDiags.sty
 ├── KeldyshInOutDiags.sty
 ├── main.tex
 ├── README.md
@@ -69,6 +76,7 @@ loop radius, input marker half width, and output marker radius.
 │   └── scaling.tex
 ├── testfiles/
 │   ├── legacy-api.tex
+│   ├── legacy-package-name.tex
 │   ├── engine-smoke.tex
 │   ├── name-collisions.tex
 │   ├── propagators.tex
@@ -103,7 +111,9 @@ original implementation were removed.
   `end`, `mid`, `midd`, or `quart`.
 - Existing line weights, attachment geometry, dash patterns, arrow directions,
   and endpoint markers are preserved by default.
-- Package metadata reports version 0.1.0 dated June 9, 2026.
+- Package metadata reports version 0.2.0 dated June 9, 2026.
+- `KeldyshInOutDiags.sty` contains no drawing implementation; it loads
+  `InOutDiags.sty` and reports a deprecation warning.
 
 ## Verification
 
@@ -130,7 +140,7 @@ During the refactor:
 - Current maintainer: Aaron Daniel
 - Repository:
   `https://github.com/aarondanielphysics/Input-Output-Diagrams-`
-- Initial public version: 0.1.0
+- Initial public version: 0.2.0
 
 ## Remaining External Actions
 
@@ -139,7 +149,7 @@ separate from code preparation:
 
 - review and commit the changes;
 - push the branch;
-- create and push tag `v0.1.0`;
+- create and push tag `v0.2.0`;
 - create the GitHub release and attach `build/main.pdf`;
 - optionally prepare and submit a CTAN archive.
 

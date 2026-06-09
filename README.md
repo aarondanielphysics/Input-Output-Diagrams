@@ -1,13 +1,13 @@
-# KeldyshInOutDiags
+# InOutDiags
 
 [![LaTeX](https://github.com/aarondanielphysics/Input-Output-Diagrams-/actions/workflows/latex.yml/badge.svg)](https://github.com/aarondanielphysics/Input-Output-Diagrams-/actions/workflows/latex.yml)
 
-`KeldyshInOutDiags` is a LaTeX/TikZ package for drawing Feynman-like diagrams
+`InOutDiags` is a LaTeX/TikZ package for drawing Feynman-like diagrams
 used in Keldysh input-output theory. It provides commands for vertices,
 Green's-function propagators, classical-classical loops, and input/output
 operators.
 
-Version 0.1.0 preserves the command names and argument forms used by the
+Version 0.2.0 preserves the command names and argument forms used by the
 original research package while replacing its repeated internals with scoped,
 configurable helpers.
 
@@ -31,10 +31,10 @@ The package loads the required TikZ libraries automatically.
 
 ## Installation
 
-Place `KeldyshInOutDiags.sty` beside your document and load it with:
+Place `InOutDiags.sty` beside your document and load it with:
 
 ```latex
-\usepackage{KeldyshInOutDiags}
+\usepackage{InOutDiags}
 ```
 
 Alternatively, install the file in a local TeX tree and refresh your TeX
@@ -44,7 +44,7 @@ distribution's filename database.
 
 ```latex
 \documentclass{standalone}
-\usepackage{KeldyshInOutDiags}
+\usepackage{InOutDiags}
 
 \begin{document}
 \begin{tikzpicture}
@@ -103,7 +103,7 @@ The optional legacy scale defaults to `1`.
 For new diagrams, scale the complete picture with:
 
 ```latex
-\begin{tikzpicture}[keldysh diagram=0.6]
+\begin{tikzpicture}[in-out diagram=0.6]
   ...
 \end{tikzpicture}
 ```
@@ -111,7 +111,7 @@ For new diagrams, scale the complete picture with:
 Geometry can be configured globally:
 
 ```latex
-\keldyshset{
+\inoutset{
   attachment distance=2.5,
   arc height=1.2,
   loop radius=0.9,
@@ -122,8 +122,8 @@ TikZ styles can also be overridden:
 
 ```latex
 \tikzset{
-  keldysh in-out/line/.style={semithick,blue},
-  keldysh in-out/vertex/.style={fill=blue},
+  in-out diagrams/line/.style={semithick,blue},
+  in-out diagrams/vertex/.style={fill=blue},
 }
 ```
 
@@ -166,9 +166,16 @@ and XeLaTeX.
 
 ## Compatibility
 
-Version 0.1.0 retains all 16 original drawing commands and their optional scale
+Version 0.2.0 retains all 16 original drawing commands and their optional scale
 arguments. The refactor was checked against legacy rendered output for every
 propagator and all eight input/output attachment directions.
+
+The package was renamed from `KeldyshInOutDiags` to `InOutDiags` in version
+0.2.0. A compatibility wrapper keeps existing
+`\usepackage{KeldyshInOutDiags}` documents working, and the former
+`\keldyshset`, `keldysh diagram`, and `keldysh in-out/...` configuration names
+remain available as aliases. New documents should use the `InOutDiags` names
+shown above.
 
 The former generic helper names `\gettikzxy`, `\xd`, and `\yd` remain available
 as compatibility aliases, but new documents should not rely on them.

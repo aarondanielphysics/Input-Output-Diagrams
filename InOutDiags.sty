@@ -1,0 +1,472 @@
+%% InOutDiags.sty
+%% Copyright 2022-2026 Aaron Daniel
+%%
+%% This work may be distributed and/or modified under the conditions of the
+%% LaTeX Project Public License, either version 1.3c of this license or (at your
+%% option) any later version. The latest version of this license is available
+%% at https://www.latex-project.org/lppl.txt.
+%%
+%% This work has the LPPL maintenance status `author-maintained'.
+%% The Current Maintainer of this work is Aaron Daniel.
+%%
+%% The work consists of InOutDiags.sty, KeldyshInOutDiags.sty, and the files
+%% in the doc/, examples/, and testfiles/ directories distributed with it.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{InOutDiags}[2026/06/09 v0.2.0 Keldysh input-output diagrams]
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+
+\makeatletter
+
+% Public configuration. The legacy optional scale argument remains supported.
+\pgfkeys{
+  /in-out diagrams/.is family,
+  /in-out diagrams,
+  scale/.initial=1,
+  attachment distance/.initial=2,
+  vertex radius/.initial=0.1,
+  arc height/.initial=1,
+  loop radius/.initial=1,
+  input marker half width/.initial=0.125,
+  output marker radius/.initial=0.165,
+}
+
+\tikzset{
+  keldysh in-out/line/.style={thick},
+  keldysh in-out/vertex/.style={fill=black},
+  keldysh in-out/arrow/.style={
+    arrows={-{Latex[length=10pt,scale=#1]}},
+  },
+  in-out diagrams/line/.style={keldysh in-out/line},
+  in-out diagrams/vertex/.style={keldysh in-out/vertex},
+  in-out diagrams/arrow/.style={keldysh in-out/arrow=#1},
+  in-out diagram/.style={
+    scale=#1,
+    transform shape,
+    /in-out diagrams/scale=#1,
+  },
+}
+
+\newcommand{\inoutset}[1]{%
+  \pgfkeys{/in-out diagrams/.cd,#1}%
+}
+
+% Compatibility aliases for the package name used before version 0.2.0.
+\let\keldyshset\inoutset
+\tikzset{
+  keldysh diagram/.style={in-out diagram=#1},
+}
+
+% Compatibility aliases retained for documents that used former internals.
+\providecommand{\gettikzxy}[3]{%
+  \tikz@scan@one@point\pgfutil@firstofone#1\relax
+  \edef#2{\the\pgf@x}%
+  \edef#3{\the\pgf@y}%
+}
+\@ifundefined{xd}{\newlength{\xd}}{}
+\@ifundefined{yd}{\newlength{\yd}}{}
+
+% Internal geometry helpers.
+\newcommand{\KIO@getxy}[3]{%
+  \tikz@scan@one@point\pgfutil@firstofone#1\relax
+  \edef#2{\the\pgf@x}%
+  \edef#3{\the\pgf@y}%
+}
+
+\newcommand{\KIO@prepare}[1]{%
+  \pgfmathsetmacro{\KIO@dashdistance}{#1*3}%
+}
+
+\newcommand{\KIO@straight}[5]{%
+  \draw[in-out diagrams/line,#4]
+    (#2) -- ($(#2)!0.5!(#3)$);
+  \draw[in-out diagrams/line,#5]
+    (#3) -- ($(#2)!0.45!(#3)$);
+}
+
+\newcommand{\KIO@up}[5]{%
+  \KIO@getxy{(#2)}{\KIO@startx}{\KIO@starty}%
+  \KIO@getxy{(#3)}{\KIO@endx}{\KIO@endy}%
+  \ifdim\KIO@startx<\KIO@endx
+    \draw[in-out diagrams/line,#4]
+      (#2) to[out=45,in=180]
+      ($(#2)!0.5!(#3)+(90:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+    \draw[in-out diagrams/line,#5]
+      (#3) to[out=135,in=0]
+      ($(#2)!0.5!(#3)+(90:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+  \else
+    \draw[in-out diagrams/line,#4]
+      (#2) to[out=135,in=0]
+      ($(#2)!0.5!(#3)+(90:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+    \draw[in-out diagrams/line,#5]
+      (#3) to[out=45,in=180]
+      ($(#2)!0.5!(#3)+(90:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+  \fi
+}
+
+\newcommand{\KIO@downsolidfirst}[5]{%
+  \KIO@getxy{(#2)}{\KIO@startx}{\KIO@starty}%
+  \KIO@getxy{(#3)}{\KIO@endx}{\KIO@endy}%
+  \ifdim\KIO@startx<\KIO@endx
+    \draw[in-out diagrams/line,#4]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$)
+      to[out=180,in=-45] (#2);
+    \draw[in-out diagrams/line,#5]
+      (#3) to[out=225,in=0]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+  \else
+    \draw[in-out diagrams/line,#4]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$)
+      to[out=0,in=225] (#2);
+    \draw[in-out diagrams/line,#5]
+      (#3) to[out=-45,in=180]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+  \fi
+}
+
+\newcommand{\KIO@downadvanced}[5]{%
+  \KIO@getxy{(#2)}{\KIO@startx}{\KIO@starty}%
+  \KIO@getxy{(#3)}{\KIO@endx}{\KIO@endy}%
+  \ifdim\KIO@startx<\KIO@endx
+    \draw[in-out diagrams/line,#4]
+      (#2) to[out=-45,in=180]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+    \draw[in-out diagrams/line,#5]
+      (#3) to[out=225,in=0]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+  \else
+    \draw[in-out diagrams/line,#4]
+      (#2) to[out=225,in=0]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+    \draw[in-out diagrams/line,#5]
+      (#3) to[out=-45,in=180]
+      ($(#2)!0.5!(#3)+(270:\pgfkeysvalueof{/in-out diagrams/arc height})$);
+  \fi
+}
+
+\newcommand{\KIO@drawrectangle}[3]{%
+  \ifnum#1=0
+    \fill[white] #2 rectangle #3;
+    \draw[in-out diagrams/line] #2 rectangle #3;
+  \else
+    \draw[in-out diagrams/line] #2 rectangle #3;
+    \draw[fill] #2 rectangle #3;
+  \fi
+}
+
+\newcommand{\KIO@inputmarker}[3]{%
+  \KIO@getxy{(#2)}{\KIO@legx}{\KIO@legy}%
+  \KIO@getxy{($(#2)!0.125!(#3)$)}{\KIO@quartx}{\KIO@quarty}%
+  \dimen@=\KIO@legx\relax
+  \advance\dimen@ by -\KIO@quartx\relax
+  \dimen@ii=\KIO@legy\relax
+  \advance\dimen@ii by -\KIO@quarty\relax
+  \ifdim\dimen@ii=0pt
+    \ifdim\dimen@<0pt
+      \KIO@drawrectangle{#1}
+        {($(#2)+(0,-\pgfkeysvalueof{/in-out diagrams/input marker half width})$)}
+        {($(#2)!0.125!(#3)+(0,\pgfkeysvalueof{/in-out diagrams/input marker half width})$)}%
+    \else
+      \KIO@drawrectangle{#1}
+        {($(#2)+(0,\pgfkeysvalueof{/in-out diagrams/input marker half width})$)}
+        {($(#2)!0.125!(#3)+(0,-\pgfkeysvalueof{/in-out diagrams/input marker half width})$)}%
+    \fi
+  \else
+    \ifdim\dimen@=0pt
+      \ifdim\dimen@ii>0pt
+        \KIO@drawrectangle{#1}
+          {($(#2)+(-\pgfkeysvalueof{/in-out diagrams/input marker half width},0)$)}
+          {($(#2)!0.125!(#3)+(\pgfkeysvalueof{/in-out diagrams/input marker half width},0)$)}%
+      \else
+        \KIO@drawrectangle{#1}
+          {($(#2)+(\pgfkeysvalueof{/in-out diagrams/input marker half width},0)$)}
+          {($(#2)!0.125!(#3)+(-\pgfkeysvalueof{/in-out diagrams/input marker half width},0)$)}%
+      \fi
+    \else
+      \KIO@drawrectangle{#1}
+        {($(#2)!0.125!(#3)$)}
+        {(#2)}%
+    \fi
+  \fi
+}
+
+\newcommand{\KIO@drawoutputmarker}[3]{%
+  \ifnum#1=0
+    \def\KIO@fillcolor{white}%
+  \else
+    \def\KIO@fillcolor{black}%
+  \fi
+  \fill[\KIO@fillcolor] #2;
+  \draw[in-out diagrams/line] #2;
+}
+
+\newcommand{\KIO@outputmarker}[3]{%
+  \KIO@getxy{(#2)}{\KIO@legx}{\KIO@legy}%
+  \KIO@getxy{(#3)}{\KIO@vertexx}{\KIO@vertexy}%
+  \dimen@=\KIO@legx\relax
+  \advance\dimen@ by -\KIO@vertexx\relax
+  \dimen@ii=\KIO@legy\relax
+  \advance\dimen@ii by -\KIO@vertexy\relax
+  \edef\KIO@radius{\pgfkeysvalueof{/in-out diagrams/output marker radius}}%
+  \pgfmathsetmacro{\KIO@diagonalradius}{sqrt(2)*\KIO@radius}%
+  \ifdim\dimen@=0pt
+    \ifdim\dimen@ii>0pt
+      \def\KIO@markerpath{%
+        ($(#2)+(0:\KIO@radius)$)
+        arc[start angle=0,end angle=180,radius=\KIO@radius]
+        -- cycle}%
+    \else
+      \def\KIO@markerpath{%
+        ($(#2)+(0:\KIO@radius)$)
+        arc[start angle=0,end angle=-180,radius=\KIO@radius]
+        -- cycle}%
+    \fi
+  \else
+    \ifdim\dimen@>0pt
+      \ifdim\dimen@ii=0pt
+        \def\KIO@markerpath{%
+          ($(#2)+(90:\KIO@radius)$)
+          arc[start angle=90,end angle=-90,radius=\KIO@radius]
+          -- cycle}%
+      \else
+        \ifdim\dimen@ii>0pt
+          \def\KIO@markerpath{%
+            ($(#2)+(270:\KIO@diagonalradius)$)
+            arc[start angle=-45,end angle=135,radius=\KIO@radius]
+            -- cycle}%
+        \else
+          \def\KIO@markerpath{%
+            ($(#2)+(180:\KIO@diagonalradius)$)
+            arc[start angle=-135,end angle=45,radius=\KIO@radius]
+            -- cycle}%
+        \fi
+      \fi
+    \else
+      \ifdim\dimen@ii=0pt
+        \def\KIO@markerpath{%
+          ($(#2)+(90:\KIO@radius)$)
+          arc[start angle=90,end angle=270,radius=\KIO@radius]
+          -- cycle}%
+      \else
+        \ifdim\dimen@ii>0pt
+          \def\KIO@markerpath{%
+            ($(#2)+(0:\KIO@diagonalradius)$)
+            arc[start angle=45,end angle=225,radius=\KIO@radius]
+            -- cycle}%
+        \else
+          \def\KIO@markerpath{%
+            ($(#2)+(90:\KIO@diagonalradius)$)
+            arc[start angle=-225,end angle=-45,radius=\KIO@radius]
+            -- cycle}%
+        \fi
+      \fi
+    \fi
+  \fi
+  \KIO@drawoutputmarker{#1}{\KIO@markerpath}{#3}%
+}
+
+\newcommand{\KIO@createoutput}[5]{%
+  \draw[in-out diagrams/line,in-out diagrams/arrow=#1]
+    (#2) -- ($(#2)!0.6!(#3)$);
+  \draw[in-out diagrams/line,#4]
+    (#3) -- ($(#2)!0.5!(#3)$);
+  \KIO@outputmarker{#5}{#2}{#3}%
+}
+
+\newcommand{\KIO@destroyoutput}[5]{%
+  \draw[in-out diagrams/line]
+    (#2) -- ($(#2)!0.5!(#3)$);
+  \draw[in-out diagrams/line,#4,in-out diagrams/arrow=#1]
+    (#3) -- ($(#2)!0.4!(#3)$);
+  \KIO@outputmarker{#5}{#2}{#3}%
+}
+
+% Vertex and attachment coordinates.
+\newcommand{\vertexcoordinates}[1]{%
+  \fill[in-out diagrams/vertex]
+    (#1) circle[radius=\pgfkeysvalueof{/in-out diagrams/vertex radius}];
+  \coordinate (#1T) at
+    ($(#1)+(0,\pgfkeysvalueof{/in-out diagrams/attachment distance})$);
+  \coordinate (#1TR) at
+    ($(#1)+(\pgfkeysvalueof{/in-out diagrams/attachment distance},
+             \pgfkeysvalueof{/in-out diagrams/attachment distance})$);
+  \coordinate (#1R) at
+    ($(#1)+(\pgfkeysvalueof{/in-out diagrams/attachment distance},0)$);
+  \coordinate (#1BR) at
+    ($(#1)+(\pgfkeysvalueof{/in-out diagrams/attachment distance},
+             -\pgfkeysvalueof{/in-out diagrams/attachment distance})$);
+  \coordinate (#1B) at
+    ($(#1)+(0,-\pgfkeysvalueof{/in-out diagrams/attachment distance})$);
+  \coordinate (#1BL) at
+    ($(#1)+(-\pgfkeysvalueof{/in-out diagrams/attachment distance},
+             -\pgfkeysvalueof{/in-out diagrams/attachment distance})$);
+  \coordinate (#1L) at
+    ($(#1)+(-\pgfkeysvalueof{/in-out diagrams/attachment distance},0)$);
+  \coordinate (#1TL) at
+    ($(#1)+(-\pgfkeysvalueof{/in-out diagrams/attachment distance},
+             \pgfkeysvalueof{/in-out diagrams/attachment distance})$);
+}
+
+% Green's-function propagators.
+\newcommand{\Gret}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@straight{#1}{#2}{#3}{}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth,in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gretup}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@up{#1}{#2}{#3}{}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth,in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gretdown}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@downsolidfirst{#1}{#2}{#3}{}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth,in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gadv}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@straight{#1}{#2}{#3}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth}
+    {in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gadvup}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@up{#1}{#2}{#3}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth}
+    {in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gadvdown}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@downadvanced{#1}{#2}{#3}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth}
+    {in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gkel}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@straight{#1}{#2}{#3}{}{in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gkelup}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@up{#1}{#2}{#3}{}{in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\Gkeldown}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@downsolidfirst{#1}{#2}{#3}{}{in-out diagrams/arrow=#1}%
+  \endgroup
+}
+
+\newcommand{\clloop}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \pgfmathsetmacro{\KIO@markposition}{#3/360}%
+  \draw[
+    in-out diagrams/line,
+    decoration={
+      markings,
+      mark=at position \KIO@markposition with {
+        \arrow[scale=#1]{Latex[length=10pt]}
+      },
+    },
+    postaction={decorate},
+  ]
+    (#2) ++(#3:\pgfkeysvalueof{/in-out diagrams/loop radius})
+    circle[radius=\pgfkeysvalueof{/in-out diagrams/loop radius}];
+  \endgroup
+}
+
+% Input operators.
+\newcommand{\createinput}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \draw[
+    in-out diagrams/line,
+    dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth,
+  ]
+    (#2) -- ($(#2)!0.5!(#3)$);
+  \draw[in-out diagrams/line,in-out diagrams/arrow=#1]
+    (#3) -- ($(#2)!0.4!(#3)$);
+  \KIO@inputmarker{0}{#2}{#3}%
+  \endgroup
+}
+
+\newcommand{\destroyinput}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \draw[
+    in-out diagrams/line,
+    dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth,
+    in-out diagrams/arrow=#1,
+  ]
+    (#2) -- ($(#2)!0.6!(#3)$);
+  \draw[in-out diagrams/line]
+    (#3) -- ($(#2)!0.5!(#3)$);
+  \KIO@inputmarker{1}{#2}{#3}%
+  \endgroup
+}
+
+% Output operators. The K variants use a solid Keldysh segment.
+\newcommand{\createoutput}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@createoutput{#1}{#2}{#3}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth}
+    {1}%
+  \endgroup
+}
+
+\newcommand{\createoutputK}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@createoutput{#1}{#2}{#3}{}{1}%
+  \endgroup
+}
+
+\newcommand{\destroyoutput}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@prepare{#1}%
+  \KIO@destroyoutput{#1}{#2}{#3}
+    {dash pattern=on \KIO@dashdistance\pgflinewidth
+      off \KIO@dashdistance\pgflinewidth}
+    {0}%
+  \endgroup
+}
+
+\newcommand{\destroyoutputK}[3][\pgfkeysvalueof{/in-out diagrams/scale}]{%
+  \begingroup
+  \KIO@destroyoutput{#1}{#2}{#3}{}{0}%
+  \endgroup
+}
+
+\makeatother
+\endinput
