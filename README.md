@@ -22,6 +22,19 @@ configurable helpers.
 - Legacy command-level scaling and a complete-diagram scaling style
 - Compatibility tests for every public command and operator orientation
 
+## Example Usage in Research
+
+`InOutDiags` was developed for and used to create the diagrams in:
+
+> Aaron Daniel, Matteo Brunelli, Aashish A. Clerk, and Patrick P. Potts,
+> “Path integral approach to input-output theory,”
+> *Physical Review Research* **8**, 023012 (2026).
+> [https://doi.org/10.1103/tds9-2tyz](https://doi.org/10.1103/tds9-2tyz)
+
+The paper uses diagrammatic Schwinger-Keldysh methods to calculate output-field
+statistics in quantum input-output theory, including applications to a
+finite-temperature Kerr nonlinear oscillator.
+
 ## Requirements
 
 - LaTeX2e
