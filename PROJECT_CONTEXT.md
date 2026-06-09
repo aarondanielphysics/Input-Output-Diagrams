@@ -2,50 +2,19 @@
 
 ## Purpose
 
-`KeldyshInOutDiags` is a LaTeX/TikZ package for drawing diagrammatic
-representations used in Keldysh input-output theory. It provides commands for:
+`KeldyshInOutDiags` is a LaTeX/TikZ package for diagrammatic contributions in
+Keldysh input-output theory. It draws vertices, retarded/advanced/Keldysh
+propagators, classical-classical loops, and input/output operators.
 
-- defining a vertex and eight surrounding attachment coordinates;
-- drawing retarded, advanced, and Keldysh propagators;
-- drawing equal-time classical-classical loops;
-- attaching input creation and annihilation operators;
-- attaching output creation and annihilation operators.
+The package originated as research code and was prepared for public release on
+June 9, 2026. Backward compatibility with the original documented commands is
+the primary constraint.
 
-The immediate project goals are to simplify the implementation, turn
-`main.tex` into a thesis-quality and standalone package manual, and prepare the
-repository for public release on GitHub.
+## Public API
 
-## Current Repository
-
-| File | Role | Assessment |
-| --- | --- | --- |
-| `KeldyshInOutDiags.sty` | Main package implementation | Core project; 720 lines with substantial repeated drawing logic |
-| `main.tex` | Draft manual | Covers the public commands, but is repetitive and coupled to a thesis-specific preamble |
-| `preamble.sty` | General research/thesis preamble | Far broader than the manual needs; loads many unrelated packages |
-| `copy.sty` | Older package copy | Near-duplicate of the main package; differs mainly by line thickness |
-| `fig1.tex` | Standalone research figure | Uses `copy.sty`, not the canonical package |
-| `notes.tex` | Scratch fragment | Incomplete LaTeX code; not a compilable document |
-| `bib.bib` | Research bibliography | Contains many entries unrelated to the package manual |
-| `jlcode.sty` | Vendored Julia listings package | Third-party code, version 6.1.2; unrelated to diagram rendering |
-
-There is currently no README, license, changelog, release metadata, automated
-test suite, CI configuration, or build configuration.
-
-## Public Command Surface
-
-All package commands currently accept TikZ coordinate names. Most drawing
-commands also accept an optional numeric scale as their first argument.
-
-### Vertices
+The original command names and argument forms are preserved:
 
 - `\vertexcoordinates{vertex}`
-
-This draws the vertex and defines `T`, `TR`, `R`, `BR`, `B`, `BL`, `L`, and
-`TL` coordinates by appending those suffixes to the supplied coordinate name.
-For example, `\vertexcoordinates{V}` creates `VT`, `VTR`, and so on.
-
-### Propagators
-
 - `\Gret[scale]{start}{end}`
 - `\Gretup[scale]{start}{end}`
 - `\Gretdown[scale]{start}{end}`
@@ -56,9 +25,6 @@ For example, `\vertexcoordinates{V}` creates `VT`, `VTR`, and so on.
 - `\Gkelup[scale]{start}{end}`
 - `\Gkeldown[scale]{start}{end}`
 - `\clloop[scale]{vertex}{angle}`
-
-### Input and Output Operators
-
 - `\createinput[scale]{leg}{vertex}`
 - `\destroyinput[scale]{leg}{vertex}`
 - `\createoutput[scale]{leg}{vertex}`
@@ -66,125 +32,116 @@ For example, `\vertexcoordinates{V}` creates `VT`, `VTR`, and so on.
 - `\createoutputK[scale]{leg}{vertex}`
 - `\destroyoutputK[scale]{leg}{vertex}`
 
-## Dependencies
+The compatibility aliases `\gettikzxy`, `\xd`, and `\yd` are retained because
+they existed globally in the original package, although they are not part of
+the recommended API.
 
-The package itself directly requires:
+## Configuration API
 
-- LaTeX2e;
-- TikZ/PGF;
-- `ifthen`;
-- TikZ libraries `arrows.meta`, `calc`, `decorations.markings`, and
-  `decorations.pathmorphing`.
+New documents may use:
 
-`decorations.pathmorphing` appears unused and should be verified before removal.
+- `\keldyshset{key=value,...}` for package geometry;
+- the `keldysh diagram=<scale>` TikZ style for complete-diagram scaling;
+- `keldysh in-out/line` and `keldysh in-out/vertex` TikZ styles for appearance.
 
-The draft manual indirectly requires many additional packages through
-`preamble.sty`. Most are unrelated to the manual. In particular, the manual
-loads the vendored `jlcode.sty` despite containing no Julia code.
+Configuration keys include attachment distance, vertex radius, arc height,
+loop radius, input marker half width, and output marker radius.
 
-## Baseline Build Status
-
-Checks performed on June 9, 2026:
-
-- `fig1.tex` compiles with `pdflatex` and produces a one-page PDF.
-- Its log contains repeated missing-character warnings caused by stray
-  semicolons in the package macros.
-- `main.tex` does not compile in the current environment. It fails while
-  loading `jlcode.sty`, which requests an unavailable Courier font metric.
-- `main.tex` has duplicate figure labels, including repeated
-  `fig:Gret_versions` and `fig:vertex_coordinates`.
-- The geometry configuration is over-specified.
-- The package has no `\NeedsTeXFormat` or `\ProvidesPackage` declaration.
-
-## Main Technical Issues
-
-### Repeated Implementation
-
-The propagator commands repeat the same setup, midpoint, curvature, dash, and
-arrow logic. The four output-operator commands repeat roughly 100 lines each,
-with only line style, arrow direction, and endpoint fill changing.
-
-The output marker code also calculates both `\radiuss` and `\radiusss` from the
-same expression.
-
-### Global Names and Collision Risk
-
-The package creates generic TikZ coordinates such as `start`, `end`, `mid`,
-`midd`, and `quart`. It also defines generic lengths and helper commands such as
-`\xd`, `\yd`, and `\gettikzxy`. These may overwrite names used by a document or
-another package.
-
-Internal names should be package-prefixed or scoped inside a TikZ group.
-
-### Fragile Geometry Tests
-
-Direction is determined by extracting coordinate dimensions and comparing
-lengths with nested `ifthen` expressions. Several comparisons use inconsistent
-forms, for example `\ifthenelse{\xd = 0}` versus
-`\ifthenelse{\lengthtest{\xd < 0pt}}`.
-
-The implementation should use one tested direction helper or native TikZ/PGF
-geometry mechanisms.
-
-### Styling and Scaling
-
-Dimensions such as vertex radius, attachment offset, loop radius, marker size,
-arrow length, and arc height are hard-coded. The optional scale argument only
-adjusts selected visual properties, so users must also manually change the
-TikZ coordinate vectors.
-
-A TikZ key family would provide clearer and more consistent configuration.
-
-### Documentation Coupling
-
-The manual imports a broad personal preamble, duplicates source and rendered
-examples by hand, and relies on custom thesis math commands in its final
-example. This makes it difficult to build independently or include cleanly in a
-thesis.
-
-The manual should have a minimal preamble and place reusable content in a file
-that can be included from both a standalone manual and the thesis.
-
-## Intended Repository Structure
-
-The exact layout can remain simple:
+## Repository Structure
 
 ```text
 .
 ├── KeldyshInOutDiags.sty
+├── main.tex
 ├── README.md
-├── LICENSE
 ├── CHANGELOG.md
 ├── CITATION.cff
+├── CONTRIBUTING.md
+├── LICENSE
+├── Makefile
 ├── doc/
 │   ├── manual.tex
 │   ├── manual-content.tex
 │   └── references.bib
 ├── examples/
 │   ├── minimal.tex
-│   └── input-output.tex
-└── testfiles/
-    └── ...
+│   ├── input-output.tex
+│   └── scaling.tex
+├── testfiles/
+│   ├── legacy-api.tex
+│   ├── engine-smoke.tex
+│   ├── name-collisions.tex
+│   ├── propagators.tex
+│   └── operator-orientations.tex
+└── .github/
+    ├── workflows/latex.yml
+    └── ISSUE_TEMPLATE/
 ```
 
-`manual-content.tex` would contain the thesis-compatible body. `manual.tex`
-would provide the standalone document class, title page, and bibliography.
+`main.tex` remains the root manual entry point. `doc/manual-content.tex`
+contains the thesis-includable body and deliberately has no document class,
+document environment, title page, or bibliography command.
 
-## Compatibility Policy
+## Dependencies
 
-The existing command names should initially remain available so current thesis
-figures continue to compile. Internal refactoring can happen behind those
-commands. Any future naming redesign should use compatibility wrappers and be
-documented as a deprecation rather than silently breaking existing documents.
+The package directly requires only:
 
-## Decisions Still Needed
+- LaTeX2e;
+- TikZ/PGF;
+- TikZ libraries `arrows.meta`, `calc`, and `decorations.markings`.
 
-- Choose the public license. LPPL 1.3c is conventional for LaTeX packages; a
-  permissive software license is another option if broader reuse is preferred.
-- Decide whether the repository name and package command casing should remain
-  `KeldyshInOutDiags`.
-- Decide whether GitHub release is the only target or whether CTAN submission
-  should also shape the package layout.
-- Decide which example diagrams may be published independently of the thesis.
-- Choose an initial version number and release date after the API is stabilized.
+The unused `decorations.pathmorphing` and `ifthen` dependencies from the
+original implementation were removed.
 
+## Implementation Notes
+
+- Repeated straight and curved propagator logic is implemented through private
+  `\KIO@...` helpers.
+- Repeated output marker geometry is centralized.
+- Internal dimensions and coordinate calculations are grouped and prefixed.
+- Public commands no longer create generic TikZ coordinates such as `start`,
+  `end`, `mid`, `midd`, or `quart`.
+- Existing line weights, attachment geometry, dash patterns, arrow directions,
+  and endpoint markers are preserved by default.
+- Package metadata reports version 0.1.0 dated June 9, 2026.
+
+## Verification
+
+The repository contains:
+
+- one fixture covering every original public command;
+- all eight orientations for every input/output operator;
+- both coordinate orders for curved propagators;
+- legacy optional scaling;
+- a collision test for generic coordinate names;
+- builds for pdfLaTeX, LuaLaTeX, and XeLaTeX in GitHub Actions.
+
+During the refactor:
+
+- all 10 pages of the legacy API fixture retained the same page geometry;
+- the first-page legacy raster was byte-identical;
+- dedicated propagator and operator renders were visually compared;
+- 147 stray missing-character warnings were eliminated.
+
+## Release Metadata
+
+- License: LPPL 1.3c or later
+- Maintenance status: author-maintained
+- Current maintainer: Aaron Daniel
+- Repository:
+  `https://github.com/aarondanielphysics/Input-Output-Diagrams-`
+- Initial public version: 0.1.0
+
+## Remaining External Actions
+
+The source tree is ready for a release, but publishing is intentionally
+separate from code preparation:
+
+- review and commit the changes;
+- push the branch;
+- create and push tag `v0.1.0`;
+- create the GitHub release and attach `build/main.pdf`;
+- optionally prepare and submit a CTAN archive.
+
+Those actions change remote repository state and should occur only after the
+maintainer reviews the generated manual and release contents.

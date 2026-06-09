@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{hyperref}
+\usepackage{KeldyshInOutDiags}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={KeldyshInOutDiags Manual},
+  pdfauthor={Aaron Daniel},
+}
+
+\title{\texttt{KeldyshInOutDiags}\\
+  \large TikZ diagrams for Keldysh input-output theory}
+\author{Aaron Daniel}
+\date{Version 0.1.0, June 9, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The \texttt{KeldyshInOutDiags} package provides TikZ commands for drawing
+diagrammatic contributions in Keldysh input-output theory. This manual
+introduces the notation, documents the complete public interface, and gives
+examples suitable for direct use in research documents.
+\end{abstract}
+
+\tableofcontents
+
+\input{doc/manual-content.tex}
+
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}
+\bibliography{doc/references}
+
+\end{document}

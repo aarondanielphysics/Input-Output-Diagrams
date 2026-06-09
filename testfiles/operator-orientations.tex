@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{KeldyshInOutDiags}
+
+\newcommand{\allattachments}[2]{%
+  #1{#2T}{#2}
+  #1{#2TR}{#2}
+  #1{#2R}{#2}
+  #1{#2BR}{#2}
+  #1{#2B}{#2}
+  #1{#2BL}{#2}
+  #1{#2L}{#2}
+  #1{#2TL}{#2}
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \fill[white] (-3,-5) rectangle (15,7);
+  \coordinate (CI) at (0,4);
+  \coordinate (DI) at (6,4);
+  \coordinate (CO) at (12,4);
+  \coordinate (DO) at (0,-2);
+  \coordinate (COK) at (6,-2);
+  \coordinate (DOK) at (12,-2);
+
+  \foreach \name in {CI,DI,CO,DO,COK,DOK} {
+    \vertexcoordinates{\name}
+  }
+
+  \allattachments{\createinput}{CI}
+  \allattachments{\destroyinput}{DI}
+  \allattachments{\createoutput}{CO}
+  \allattachments{\destroyoutput}{DO}
+  \allattachments{\createoutputK}{COK}
+  \allattachments{\destroyoutputK}{DOK}
+\end{tikzpicture}
+\end{document}

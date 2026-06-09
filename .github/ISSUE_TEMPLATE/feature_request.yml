@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a compatible extension to the package.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Research use case
+      description: Describe the diagram or workflow this feature would support.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed interface
+      description: Show the LaTeX syntax you would like to use, if known.
+      render: latex
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility considerations
+      description: Note any interaction with existing commands or visual conventions.

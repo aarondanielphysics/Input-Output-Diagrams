@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use KeldyshInOutDiags, please cite this software."
+title: "KeldyshInOutDiags"
+type: software
+authors:
+  - family-names: "Daniel"
+    given-names: "Aaron"
+version: 0.1.0
+license: LPPL-1.3c
+repository-code: "https://github.com/aarondanielphysics/Input-Output-Diagrams-"
+url: "https://github.com/aarondanielphysics/Input-Output-Diagrams-"
+abstract: >-
+  A LaTeX and TikZ package for drawing diagrams used in Keldysh input-output
+  theory, including Green's-function propagators, loops, and input/output
+  operators.
+keywords:
+  - LaTeX
+  - TikZ
+  - Keldysh
+  - input-output theory
+  - Feynman diagrams

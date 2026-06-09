@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{KeldyshInOutDiags}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (start) at (-1,1);
+  \coordinate (end) at (5,1);
+  \coordinate (mid) at (2,1);
+  \coordinate (midd) at (2,2);
+  \coordinate (quart) at (2,-2);
+
+  \coordinate (V1) at (0,0);
+  \coordinate (V2) at (4,0);
+  \vertexcoordinates{V1}
+  \vertexcoordinates{V2}
+  \Gret{V1}{V2}
+
+  \draw[gray] (start) -- (end);
+  \fill[gray] (mid) circle (1pt);
+  \fill[gray] (midd) circle (1pt);
+  \fill[gray] (quart) circle (1pt);
+\end{tikzpicture}
+\end{document}

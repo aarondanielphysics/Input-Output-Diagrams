@@ -1,0 +1,141 @@
+\documentclass[tikz,border=4pt,multi=tikzpicture]{standalone}
+\usepackage{KeldyshInOutDiags}
+
+\begin{document}
+
+% Propagators in both horizontal coordinate orders.
+\begin{tikzpicture}
+  \foreach \x/\name in {0/A,4/B,8/C,12/D,16/E} {
+    \coordinate (\name) at (\x,0);
+    \vertexcoordinates{\name}
+  }
+  \Gret{A}{B}
+  \Gretup{B}{C}
+  \Gretdown{C}{B}
+  \Gretup{D}{C}
+  \Gretdown{C}{D}
+  \Gret{E}{D}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \foreach \x/\name in {0/A,4/B,8/C,12/D,16/E} {
+    \coordinate (\name) at (\x,0);
+    \vertexcoordinates{\name}
+  }
+  \Gadv{A}{B}
+  \Gadvup{B}{C}
+  \Gadvdown{C}{B}
+  \Gadvup{D}{C}
+  \Gadvdown{C}{D}
+  \Gadv{E}{D}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \coordinate (C) at (8,0);
+  \vertexcoordinates{A}
+  \vertexcoordinates{B}
+  \vertexcoordinates{C}
+  \Gkel{A}{B}
+  \Gkelup{B}{C}
+  \Gkeldown{C}{B}
+  \clloop{C}{0}
+  \clloop{A}{65}
+  \clloop{B}{210}
+\end{tikzpicture}
+
+% Every supported attachment direction for each operator.
+\begin{tikzpicture}
+  \coordinate (V) at (0,0);
+  \vertexcoordinates{V}
+  \createinput{VT}{V}
+  \createinput{VTR}{V}
+  \createinput{VR}{V}
+  \createinput{VBR}{V}
+  \createinput{VB}{V}
+  \createinput{VBL}{V}
+  \createinput{VL}{V}
+  \createinput{VTL}{V}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \coordinate (V) at (0,0);
+  \vertexcoordinates{V}
+  \destroyinput{VT}{V}
+  \destroyinput{VTR}{V}
+  \destroyinput{VR}{V}
+  \destroyinput{VBR}{V}
+  \destroyinput{VB}{V}
+  \destroyinput{VBL}{V}
+  \destroyinput{VL}{V}
+  \destroyinput{VTL}{V}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \coordinate (V) at (0,0);
+  \vertexcoordinates{V}
+  \createoutput{VT}{V}
+  \createoutput{VTR}{V}
+  \createoutput{VR}{V}
+  \createoutput{VBR}{V}
+  \createoutput{VB}{V}
+  \createoutput{VBL}{V}
+  \createoutput{VL}{V}
+  \createoutput{VTL}{V}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \coordinate (V) at (0,0);
+  \vertexcoordinates{V}
+  \destroyoutput{VT}{V}
+  \destroyoutput{VTR}{V}
+  \destroyoutput{VR}{V}
+  \destroyoutput{VBR}{V}
+  \destroyoutput{VB}{V}
+  \destroyoutput{VBL}{V}
+  \destroyoutput{VL}{V}
+  \destroyoutput{VTL}{V}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \coordinate (V) at (0,0);
+  \vertexcoordinates{V}
+  \createoutputK{VT}{V}
+  \createoutputK{VTR}{V}
+  \createoutputK{VR}{V}
+  \createoutputK{VBR}{V}
+  \createoutputK{VB}{V}
+  \createoutputK{VBL}{V}
+  \createoutputK{VL}{V}
+  \createoutputK{VTL}{V}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \coordinate (V) at (0,0);
+  \vertexcoordinates{V}
+  \destroyoutputK{VT}{V}
+  \destroyoutputK{VTR}{V}
+  \destroyoutputK{VR}{V}
+  \destroyoutputK{VBR}{V}
+  \destroyoutputK{VB}{V}
+  \destroyoutputK{VBL}{V}
+  \destroyoutputK{VL}{V}
+  \destroyoutputK{VTL}{V}
+\end{tikzpicture}
+
+% Legacy optional scaling argument.
+\begin{tikzpicture}
+  \pgfsetxvec{\pgfpoint{0.5cm}{0pt}}
+  \pgfsetyvec{\pgfpoint{0pt}{0.5cm}}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4,0);
+  \vertexcoordinates{A}
+  \vertexcoordinates{B}
+  \destroyinput[0.5]{ATL}{A}
+  \Gret[0.5]{A}{B}
+  \clloop[0.5]{B}{90}
+  \createoutputK[0.5]{BBR}{B}
+\end{tikzpicture}
+
+\end{document}

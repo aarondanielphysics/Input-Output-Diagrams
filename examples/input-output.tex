@@ -1,0 +1,23 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{KeldyshInOutDiags}
+
+\begin{document}
+\begin{tikzpicture}
+  \coordinate (V1) at (0,0);
+  \coordinate (V2) at (5,0);
+  \coordinate (V3) at (10,0);
+
+  \vertexcoordinates{V1}
+  \vertexcoordinates{V2}
+  \vertexcoordinates{V3}
+
+  \destroyinput{V1TL}{V1}
+  \createinput{V1BL}{V1}
+  \Gret{V1}{V2}
+  \Gkelup{V2}{V3}
+  \Gadvdown{V2}{V3}
+  \clloop{V2}{90}
+  \destroyoutput{V3TR}{V3}
+  \createoutputK{V3BR}{V3}
+\end{tikzpicture}
+\end{document}

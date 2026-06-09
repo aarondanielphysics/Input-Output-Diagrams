@@ -1,43 +1,44 @@
 # KeldyshInOutDiags
 
-`KeldyshInOutDiags` is a LaTeX package for drawing Feynman-like diagrams used
-in Keldysh input-output theory. It is built on TikZ and provides compact
-commands for vertices, Green's-function propagators, loops, and input/output
+[![LaTeX](https://github.com/aarondanielphysics/Input-Output-Diagrams-/actions/workflows/latex.yml/badge.svg)](https://github.com/aarondanielphysics/Input-Output-Diagrams-/actions/workflows/latex.yml)
+
+`KeldyshInOutDiags` is a LaTeX/TikZ package for drawing Feynman-like diagrams
+used in Keldysh input-output theory. It provides commands for vertices,
+Green's-function propagators, classical-classical loops, and input/output
 operators.
 
-> **Project status:** research software under cleanup. The drawing commands are
-> usable, but the implementation, manual, tests, and release packaging are
-> being prepared for a first public version.
+Version 0.1.0 preserves the command names and argument forms used by the
+original research package while replacing its repeated internals with scoped,
+configurable helpers.
 
 ## Features
 
 - Retarded, advanced, and Keldysh propagators
-- Straight, upward-curved, and downward-curved propagators
+- Straight, upward-curved, and downward-curved variants
 - Equal-time classical-classical loops
 - Input creation and annihilation operators
 - Advanced and Keldysh output operators
-- Eight automatically generated attachment points around each vertex
-- Optional visual scaling for diagram elements
+- Eight generated attachment points around every vertex
+- Legacy command-level scaling and a complete-diagram scaling style
+- Compatibility tests for every public command and operator orientation
 
 ## Requirements
 
-- A LaTeX2e distribution
+- LaTeX2e
 - TikZ/PGF
-- The LaTeX `ifthen` package
 
-These dependencies are included in common TeX Live and MiKTeX installations.
+The package loads the required TikZ libraries automatically.
 
 ## Installation
 
-For a single project, place `KeldyshInOutDiags.sty` beside the document that
-uses it and add:
+Place `KeldyshInOutDiags.sty` beside your document and load it with:
 
 ```latex
 \usepackage{KeldyshInOutDiags}
 ```
 
-For system-wide installation, place the package in a local TeX tree and refresh
-the TeX filename database according to the instructions for your distribution.
+Alternatively, install the file in a local TeX tree and refresh your TeX
+distribution's filename database.
 
 ## Quick Start
 
@@ -53,19 +54,17 @@ the TeX filename database according to the instructions for your distribution.
   \vertexcoordinates{V1}
   \vertexcoordinates{V2}
 
-  \Gret{V1}{V2}
   \destroyinput{V1TL}{V1}
+  \Gret{V1}{V2}
   \createoutputK{V2BR}{V2}
 \end{tikzpicture}
 \end{document}
 ```
 
-Calling `\vertexcoordinates{V1}` draws the vertex and creates the attachment
-coordinates `V1T`, `V1TR`, `V1R`, `V1BR`, `V1B`, `V1BL`, `V1L`, and `V1TL`.
+Calling `\vertexcoordinates{V1}` draws the vertex and creates `V1T`, `V1TR`,
+`V1R`, `V1BR`, `V1B`, `V1BL`, `V1L`, and `V1TL`.
 
 ## Command Overview
-
-### Propagators
 
 | Meaning | Straight | Upward arc | Downward arc |
 | --- | --- | --- | --- |
@@ -73,92 +72,121 @@ coordinates `V1T`, `V1TR`, `V1R`, `V1BR`, `V1B`, `V1BL`, `V1L`, and `V1TL`.
 | Advanced | `\Gadv` | `\Gadvup` | `\Gadvdown` |
 | Keldysh | `\Gkel` | `\Gkelup` | `\Gkeldown` |
 
-Each propagator has the form:
+Propagators use:
 
 ```latex
 \Gret[scale]{start coordinate}{end coordinate}
 ```
 
-The optional scale defaults to `1`.
-
-### Loops
+Loops use:
 
 ```latex
 \clloop[scale]{vertex coordinate}{arrow angle}
 ```
 
-### Input Operators
+Input and output operators use:
 
 ```latex
 \createinput[scale]{leg coordinate}{vertex coordinate}
 \destroyinput[scale]{leg coordinate}{vertex coordinate}
-```
 
-### Output Operators
-
-```latex
 \createoutput[scale]{leg coordinate}{vertex coordinate}
 \destroyoutput[scale]{leg coordinate}{vertex coordinate}
 \createoutputK[scale]{leg coordinate}{vertex coordinate}
 \destroyoutputK[scale]{leg coordinate}{vertex coordinate}
 ```
 
-The `K` variants use a Keldysh rather than advanced propagator segment.
+The optional legacy scale defaults to `1`.
 
-## Scaling
+## Scaling and Configuration
 
-The current API expects the optional command scale to match any manual scaling
-of the TikZ coordinate vectors:
+For new diagrams, scale the complete picture with:
 
 ```latex
-\begin{tikzpicture}
-  \pgfsetxvec{\pgfpoint{0.5cm}{0}}
-  \pgfsetyvec{\pgfpoint{0}{0.5cm}}
-
-  \coordinate (V1) at (0,0);
-  \coordinate (V2) at (4,0);
-  \vertexcoordinates{V1}
-  \vertexcoordinates{V2}
-  \Gret[0.5]{V1}{V2}
+\begin{tikzpicture}[keldysh diagram=0.6]
+  ...
 \end{tikzpicture}
 ```
 
-This interface is planned for simplification before the first stable release.
+Geometry can be configured globally:
+
+```latex
+\keldyshset{
+  attachment distance=2.5,
+  arc height=1.2,
+  loop radius=0.9,
+}
+```
+
+TikZ styles can also be overridden:
+
+```latex
+\tikzset{
+  keldysh in-out/line/.style={semithick,blue},
+  keldysh in-out/vertex/.style={fill=blue},
+}
+```
+
+The complete key reference is in the manual.
 
 ## Documentation
 
-The current draft manual is in `main.tex`. It documents all public drawing
-commands, but still depends on the research-specific `preamble.sty`. The
-standalone and thesis-compatible manual rewrite is tracked in
-[`ROADMAP.md`](ROADMAP.md).
+- [`main.tex`](main.tex) is the root manual entry point.
+- [`doc/manual.tex`](doc/manual.tex) is the standalone manual wrapper.
+- [`doc/manual-content.tex`](doc/manual-content.tex) can be included in a
+  thesis after loading the package.
+- [`examples/`](examples/) contains minimal, mixed, and scaling examples.
+
+Build the manual with:
+
+```sh
+make manual
+```
+
+The PDF is written to `build/main.pdf`.
 
 ## Development
 
-The canonical implementation is `KeldyshInOutDiags.sty`. `copy.sty` is an
-older near-duplicate and should not be used for new documents.
-
-The current validation baseline is:
+Run all local builds and compatibility checks:
 
 ```sh
-pdflatex fig1.tex
-chktex KeldyshInOutDiags.sty
+make all
+make lint
 ```
 
-Automated regression tests and GitHub Actions are planned.
+Select another engine with:
+
+```sh
+make clean
+make TEX=xelatex test
+```
+
+GitHub Actions runs the examples and test fixtures with pdfLaTeX, LuaLaTeX,
+and XeLaTeX.
+
+## Compatibility
+
+Version 0.1.0 retains all 16 original drawing commands and their optional scale
+arguments. The refactor was checked against legacy rendered output for every
+propagator and all eight input/output attachment directions.
+
+The former generic helper names `\gettikzxy`, `\xd`, and `\yd` remain available
+as compatibility aliases, but new documents should not rely on them.
 
 ## Contributing
 
-Bug reports and focused pull requests will be welcome once the first public
-version is published. Useful reports should include a minimal `.tex` example,
-the LaTeX engine, and the relevant log output.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Bug reports should include a minimal
+compilable document, the LaTeX engine, and relevant log output.
 
 ## Citation
 
-Citation metadata will be added before the first public release. Until then,
-please cite the associated thesis or publication in which the package is used.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). GitHub can
+generate a formatted citation through the repository's **Cite this repository**
+menu.
 
 ## License
 
-No public license has been selected yet. The repository should not be treated
-as open-source until a `LICENSE` file is added.
+Copyright 2022-2026 Aaron Daniel.
 
+This project is distributed under the LaTeX Project Public License, version
+1.3c or later. See [`LICENSE`](LICENSE).

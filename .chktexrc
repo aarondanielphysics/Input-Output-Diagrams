@@ -1,0 +1,12 @@
+# Project-specific ChkTeX defaults.
+CmdLine
+{
+  -q
+  -n1
+  -n8
+  -n13
+  -n24
+  -n36
+  -n44
+  -n48
+}

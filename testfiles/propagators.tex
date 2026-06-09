@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{KeldyshInOutDiags}
+
+\begin{document}
+\begin{tikzpicture}
+  \fill[white] (-2,-7) rectangle (18,7);
+  \foreach \y/\prefix in {4/R,0/A,-4/K} {
+    \foreach \x/\suffix in {0/1,4/2,8/3,12/4,16/5} {
+      \coordinate (\prefix\suffix) at (\x,\y);
+      \vertexcoordinates{\prefix\suffix}
+    }
+  }
+
+  \Gret{R1}{R2}
+  \Gretup{R2}{R3}
+  \Gretdown{R3}{R2}
+  \Gretup{R4}{R3}
+  \Gretdown{R3}{R4}
+  \Gret{R5}{R4}
+
+  \Gadv{A1}{A2}
+  \Gadvup{A2}{A3}
+  \Gadvdown{A3}{A2}
+  \Gadvup{A4}{A3}
+  \Gadvdown{A3}{A4}
+  \Gadv{A5}{A4}
+
+  \Gkel{K1}{K2}
+  \Gkelup{K2}{K3}
+  \Gkeldown{K3}{K2}
+  \Gkelup{K4}{K3}
+  \Gkeldown{K3}{K4}
+  \Gkel{K5}{K4}
+  \clloop{K5}{45}
+\end{tikzpicture}
+\end{document}
