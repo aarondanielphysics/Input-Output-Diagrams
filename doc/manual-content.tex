@@ -1,9 +1,7 @@
 \section{Overview}
 
-\texttt{InOutDiags} draws Feynman-like diagrams used in Keldysh
-input-output theory. The visual convention follows the classical/quantum field
-notation commonly used in the Keldysh formalism; see, for example,
-Kamenev~\cite{Kamenev2011}.
+\texttt{InOutDiags} draws Feynman-like diagrams used in the path integral approach to
+input-output theory \cite{tds9-2tyz}. The visual convention follows the classical/quantum field notation commonly used in the Keldysh formalism.
 
 The package provides:
 
@@ -24,7 +22,7 @@ install it in a local TeX tree. Load the package in the preamble:
 \usepackage{InOutDiags}
 \end{verbatim}
 
-The package loads TikZ and the TikZ libraries that it requires.
+The package loads TikZ and the TikZ libraries it requires.
 
 \subsection{Minimal example}
 
@@ -188,10 +186,10 @@ Each operator command accepts an attachment coordinate followed by its vertex:
   \hline
   Command & Endpoint marker & Connected segment \\
   \hline
-  \texttt{\string\createinput} & open rectangle & input \\
-  \texttt{\string\destroyinput} & filled rectangle & input \\
+  \texttt{\string\createinput} & open rectangle & advanced \\
+  \texttt{\string\destroyinput} & filled rectangle & retarded \\
   \texttt{\string\createoutput} & filled semicircle & advanced \\
-  \texttt{\string\destroyoutput} & open semicircle & advanced \\
+  \texttt{\string\destroyoutput} & open semicircle & retarded \\
   \texttt{\string\createoutputK} & filled semicircle & Keldysh \\
   \texttt{\string\destroyoutputK} & open semicircle & Keldysh \\
   \hline
@@ -334,7 +332,7 @@ The line and vertex TikZ styles can also be overridden:
     \destroyinput{V2BL}{V2}
     \createinput{V2TR}{V2}
   \end{tikzpicture}
-  \caption{Two representative single-vertex contributions.}
+  \caption{Two representative single-vertex contributions as found in \cite{tds9-2tyz}. Left: An input photon (filled square) travels into the cavity, interacts with a thermal excitation and then exits the cavity to be detected. Right: Two photons and one anti-photon from the input interact, resulting in one photon exiting the cavity towards detection.}
   \label{fig:single-vertex-example}
 \end{figure}
 
